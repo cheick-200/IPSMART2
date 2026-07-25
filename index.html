@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPSMART — Registre de présence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-dots"></div>
+
+<div class="wrap">
+  <header>
+    <div class="nav">
+      <div class="brand">
+       <img src="logo.jpeg" alt="logo"  width="">
+        <div class="brand-text">
+          <b> <span style="color: black;">IP</span><span style="color: var(--crimson);;">SMA</span><span style="color: black;">RT</span></b>
+          <span> <span style="color: black;"></span> — L'univers des talents</span>
+        </div>
+      </div>
+      <div class="status" id="statusIndicator"><span class="dot" id="statusDot"></span> <span id="statusText">Enregistrement ouvert</span></div>
+    </div>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <p class="eyebrow">Registre de présence</p>
+    <h1 id="eventTitle">LES IDAYS</h1>
+    <p class="lede">
+      <span class="editable" id="eventDescription">Chaque présence compte</span>
+    </p>
+    <div class="meta-row">
+      <div class="meta-pill"><b>Date</b> <span id="eventDate">le 2 Septembre 2026</span></div>
+      <div class="meta-pill"><b>Lieu</b> <span id="eventLieu">Campus IPSMART</span></div>
+    </div>
+  </section>
+
+  <section class="ticket-section">
+    <div class="ticket" id="ticketBlock">
+      <div class="ticket-info" id="ticketInfo">
+        <p class="tlabel">Détails</p>
+        <h2>Inscrivez votre présence en moins de 30 secondes.</h2>
+        <p>Renseignez vos informations ci-contre. Elles sont transmises directement au registre de l'événement</p>
+        <div class="ticket-facts">
+          <div class="fact"><span>Formulaire</span><span>5 champs</span></div>
+          <div class="fact"><span>Durée</span><span>&lt; 30 s</span></div>
+          <div class="fact"><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="perf" id="perfDivider"></div>
+
+      <div class="ticket-stub" id="ticketStub">
+        <p class="stub-eyebrow">Votre badge</p>
+
+        <form class="field-form" id="presenceForm" novalidate style="display:none;">
+          <div class="field" id="f-nom">
+            <label for="nom">Nom complet</label>
+            <input id="nom" name="nom" type="text" placeholder="Ex. Aïcha Traoré" autocomplete="name">
+            <p class="err">Merci d'indiquer votre nom complet.</p>
+          </div>
+
+          <div class="field" id="f-profession">
+            <label for="profession">Profession</label>
+            <input id="profession" name="profession" type="text" placeholder="Ex. Étudiante, Enseignant..." autocomplete="organization-title">
+            <p class="err">Merci d'indiquer votre profession.</p>
+          </div>
+
+          <div class="field" id="f-residence">
+            <label for="residence">Lieu de Résidence</label>
+            <input id="residence" name="residence" type="text" placeholder="Ex. lafiabougou, kalaban..." autocomplete="organization-title">
+            <p class="err">Merci d'indiquer votre lieu de résidence.</p>
+          </div>
+
+          <div class="field" id="f-telephone">
+            <label for="telephone">Num de Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" placeholder="EX. 91 61 45 13" autocomplete="tel">
+            <p class="err">Merci d'indiquer votre numéro de téléphone.</p>
+          </div>
+
+          <div class="field" id="f-email">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email">
+            <p class="err">Merci d'indiquer un e-mail valide.</p>
+          </div>
+
+          <button class="submit-btn" type="submit" id="submitBtn">
+            Confirmer ma présence
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="form-note">Vos données servent uniquement au registre de présence.</p>
+        </form>
+
+        <div class="confirm show" id="checkingBox">
+          <p>Vérification...</p>
+        </div>
+
+        <div class="confirm" id="confirmBox">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5L19 7"/></svg></div>
+          <h3>Présence confirmée</h3>
+          <p class="num" id="confirmNum">N° 000000</p>
+          <p>Merci ! Votre inscription a bien été enregistrée pour cet événement.</p>
+        </div>
+
+        <div class="confirm" id="closedBox">
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+          <h3>Inscriptions fermées</h3>
+          <p>Le registre de présence n'accepte plus de nouvelles inscriptions pour le moment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-row">
+      <span>IPSMART — Institut Privé Smart</span>
+      <span>Registre de présence numérique</span>
+    </div>
+  </footer>
+</div>
+
+<script src="site.js"></script>
+
+</body>
+</html>
