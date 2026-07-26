@@ -68,12 +68,17 @@
   .brand{
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:16px;
   }
   .brand img{
-    height:40px;
-    width:40px;
+    height:52px;
+    width:52px;
     object-fit:contain;
+  }
+  .brand-divider{
+    width:1px;
+    height:32px;
+    background:var(--line);
   }
   
   .brand-text{
@@ -83,13 +88,13 @@
   }
   .brand-text b{
     font-family:'Space Grotesk',sans-serif;
-    font-size:15px;
+    font-size:17px;
     letter-spacing:.02em;
   }
   .brand-text span{
     font-family:'Space Mono',monospace;
-    font-size:9.5px;
-    letter-spacing:.14em;
+    font-size:10px;
+    letter-spacing:.13em;
     text-transform:uppercase;
     color:var(--grey);
   }
@@ -120,7 +125,8 @@
 
 
   .hero{
-    padding:64px 0 40px;
+    padding:76px 0 48px;
+    position:relative;
   }
   .eyebrow{
     font-family:'Space Mono',monospace;
@@ -128,7 +134,7 @@
     letter-spacing:.18em;
     text-transform:uppercase;
     color:var(--crimson);
-    margin:0 0 18px;
+    margin:0 0 22px;
     display:flex;
     align-items:center;
     gap:10px;
@@ -141,22 +147,29 @@
   h1{
     font-family:'Space Grotesk',sans-serif;
     font-weight:700;
-    font-size:clamp(34px,6vw,58px);
-    line-height:1.02;
-    letter-spacing:-.01em;
-    margin:0 0 22px;
-    max-width:780px;
+    font-size:clamp(44px,9vw,88px);
+    line-height:.96;
+    letter-spacing:-.02em;
+    margin:0;
+    max-width:860px;
   }
   h1 em{
     font-style:normal;
     color:var(--crimson);
   }
+  .title-accent{
+    display:block;
+    width:72px;
+    height:5px;
+    background:var(--crimson);
+    margin:26px 0 30px;
+  }
   .lede{
-    font-size:16px;
+    font-size:16.5px;
     line-height:1.65;
     color:#3a3934;
-    max-width:520px;
-    margin:0 0 28px;
+    max-width:540px;
+    margin:0 0 30px;
   }
   .lede .editable{
     border-bottom:1px dashed var(--line);
@@ -172,12 +185,17 @@
     font-family:'Space Mono',monospace;
     font-size:11.5px;
     letter-spacing:.04em;
-    padding:8px 14px;
+    padding:9px 16px;
     border:1px solid var(--ink);
     display:flex;
     align-items:center;
     gap:8px;
     background:var(--paper);
+    transition:background .2s ease, color .2s ease;
+  }
+  .meta-pill:hover{
+    background:var(--ink);
+    color:var(--paper);
   }
   .meta-pill b{
     color:var(--grey);
@@ -198,6 +216,7 @@
     color:var(--paper);
     position:relative;
     box-shadow:0 30px 60px -25px rgba(0,0,0,.35);
+    border-top:4px solid var(--crimson);
   }
   .ticket-info{
     padding:44px 44px 40px;
@@ -485,7 +504,7 @@
       animation:none;
     }
   }
-  
+  /* ---------- ETAT FERME ---------- */
   .ticket.closed{
     grid-template-columns:1fr;
   }
