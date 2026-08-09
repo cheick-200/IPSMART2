@@ -1,14 +1,18 @@
 const CONFIG = {
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxleQ9W7A5cz5JjCLtnNJXQ-r-i1UaCkF8kHQ2UBa3cb5-NeJ4_BjAExP0sdwXCCQ_KNA/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwsNX64hniwgCRTlPDLUkZbNVBHvnGvG5MCLzwRCDVVUxwnFac_C4Mtv_aXHlNYqUfU/exec",
   RESET_DELAY_MS: 2500,
   CONFIG_POLL_MS: 4000
 };
 
 const form = document.getElementById('presenceForm');
+const avisForm = document.getElementById('avisForm');
+const avisCard = document.getElementById('avisCard');
 const stub = document.getElementById('ticketStub');
 const confirmBox = document.getElementById('confirmBox');
+const avisConfirmBox = document.getElementById('avisConfirmBox');
 const confirmNum = document.getElementById('confirmNum');
 const submitBtn = document.getElementById('submitBtn');
+const avisSubmitBtn = document.getElementById('avisSubmitBtn');
 const closedBox = document.getElementById('closedBox');
 const checkingBox = document.getElementById('checkingBox');
 const statusDot = document.getElementById('statusDot');
@@ -37,43 +41,82 @@ function isValidPhone(v) {
   return v.replace(/\D/g, '').length >= 8;
 }
 
-function showClosed() {
-  stub.classList.add('confirmed');
-  form.style.display = 'none';
-  checkingBox.classList.remove('show');
-  confirmBox.classList.remove('show');
-  closedBox.classList.add('show');
-  if (statusDot) statusDot.style.background = '#8f8d87';
-  if (statusText) statusText.textContent = 'Inscriptions fermées';
-  if (heroSection) heroSection.style.display = 'none';
-  if (ticketInfo) ticketInfo.style.display = 'none';
-  if (perfDivider) perfDivider.style.display = 'none';
-  if (ticketBlock) ticketBlock.classList.add('closed');
-}
-
-function showOpen() {
+// Un seul de ces 3 états à la fois : sondage, inscription, ou fermé.
+// Le sondage a sa propre carte claire (avisCard) ; le ticket noir (ticketBlock)
+// sert uniquement à l'inscription et au message "fermé".
+function renderMode(mode) {
   stub.classList.remove('confirmed');
   checkingBox.classList.remove('show');
+  confirmBox.classList.remove('show');
+  avisCard.classList.remove('submitted');
+  avisConfirmBox.classList.remove('show');
   closedBox.classList.remove('show');
-  form.style.display = '';
-  if (statusDot) statusDot.style.background = '';
-  if (statusText) statusText.textContent = 'Enregistrement ouvert';
+  form.style.display = 'none';
+  avisCard.style.display = 'none';
+  ticketBlock.style.display = 'none';
+
   if (heroSection) heroSection.style.display = '';
-  if (ticketInfo) ticketInfo.style.display = '';
-  if (perfDivider) perfDivider.style.display = '';
-  if (ticketBlock) ticketBlock.classList.remove('closed');
+
+  if (mode === 'sondage') {
+    avisCard.style.display = '';
+    if (statusText) statusText.textContent = 'Sondage ouvert';
+    if (statusDot) statusDot.style.background = '';
+  } else if (mode === 'inscription') {
+    ticketBlock.style.display = '';
+    if (ticketInfo) ticketInfo.style.display = '';
+    if (perfDivider) perfDivider.style.display = '';
+    form.style.display = '';
+    if (statusText) statusText.textContent = 'Enregistrement ouvert';
+    if (statusDot) statusDot.style.background = '';
+  } else {
+    if (heroSection) heroSection.style.display = 'none';
+    ticketBlock.style.display = '';
+    if (ticketInfo) ticketInfo.style.display = 'none';
+    if (perfDivider) perfDivider.style.display = 'none';
+    stub.classList.add('confirmed');
+    closedBox.classList.add('show');
+    if (statusText) statusText.textContent = 'Inscriptions fermées';
+    if (statusDot) statusDot.style.background = '#8f8d87';
+    ticketBlock.classList.add('closed');
+    return;
+  }
+  ticketBlock.classList.remove('closed');
 }
 
-function colorizeTitle(text) {
-  const len = text.length;
-  const third = Math.round(len / 3);
-  const start = text.slice(0, third);
-  const middle = text.slice(third, len - third);
-  const end = text.slice(len - third);
-  return '<span style="color:black">' + start + '</span>' +
-         '<span style="color:var(--crimson)">' + middle + '</span>' +
-         '<span style="color:black">' + end + '</span>';
+function computeMode(cfg) {
+  if (cfg.sondage_ouvert === true) return 'sondage';
+  if (cfg.ouvert !== false) return 'inscription';
+  return 'closed';
 }
+
+function colorizeTitle(text, neutral) {
+  neutral = neutral || 'black';
+  const half = Math.round(text.length / 2);
+  const start = text.slice(0, half);
+  const end = text.slice(half);
+  return '<span style="color:' + neutral + '">' + start + '</span>' +
+         '<span style="color:var(--crimson)">' + end + '</span>';
+}
+
+function colorizeStaticTitles() {
+  const dark = [
+    document.getElementById('ticketHeading'),
+    document.getElementById('confirmTitle'),
+    document.getElementById('closedTitle')
+  ];
+  dark.forEach(function (el) {
+    if (el) el.innerHTML = colorizeTitle(el.textContent, 'black');
+  });
+
+  const light = [
+    document.getElementById('avisTitle'),
+    document.getElementById('avisConfirmTitle')
+  ];
+  light.forEach(function (el) {
+    if (el) el.innerHTML = colorizeTitle(el.textContent, 'black');
+  });
+}
+colorizeStaticTitles();
 
 function applyContent(cfg) {
   if (eventTitle && cfg.titre) eventTitle.innerHTML = colorizeTitle(cfg.titre);
@@ -90,21 +133,13 @@ function loadConfig() {
       try { localStorage.setItem('ipsmart_cfg', JSON.stringify(cfg)); } catch (err) {}
       applyContent(cfg);
       if (justSubmitted) return;
-      if (cfg.ouvert === false) {
-        showClosed();
-      } else {
-        showOpen();
-      }
+      renderMode(computeMode(cfg));
     })
     .catch(function (err) {
       console.warn('Chargement de la configuration impossible : ', err);
-      if (!justSubmitted) showOpen();
+      if (!justSubmitted) renderMode('inscription');
     });
 }
-
-
-
-
 
 (function showCachedStateInstantly() {
   try {
@@ -112,11 +147,7 @@ function loadConfig() {
     if (cached) {
       const cfg = JSON.parse(cached);
       applyContent(cfg);
-      if (cfg.ouvert === false) {
-        showClosed();
-      } else {
-        showOpen();
-      }
+      renderMode(computeMode(cfg));
     }
   } catch (err) {}
 })();
@@ -152,11 +183,10 @@ form.addEventListener('submit', function (e) {
     horodatage: new Date().toISOString()
   };
 
-  
-  
   const num = Math.floor(100000 + Math.random() * 900000);
   confirmNum.textContent = 'N\u00b0 ' + num;
   stub.classList.add('confirmed');
+  form.style.display = 'none';
   confirmBox.classList.add('show');
 
   if (CONFIG.SCRIPT_URL) {
@@ -166,6 +196,41 @@ form.addEventListener('submit', function (e) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).catch(function (err) { console.warn('Envoi Google Sheets : ', err); });
+  }
+
+  setTimeout(function () {
+    window.location.reload();
+  }, CONFIG.RESET_DELAY_MS);
+});
+
+avisForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const nom = document.getElementById('avisNom').value.trim();
+  const reponse = document.getElementById('avisReponse').value;
+  const commentaire = document.getElementById('avisCommentaire').value.trim();
+
+  avisSubmitBtn.disabled = true;
+  justSubmitted = true;
+
+  const payload = {
+    action: 'avis',
+    nom: nom,
+    reponse: reponse,
+    commentaire: commentaire,
+    horodatage: new Date().toISOString()
+  };
+
+  avisCard.classList.add('submitted');
+  avisConfirmBox.classList.add('show');
+
+  if (CONFIG.SCRIPT_URL) {
+    fetch(CONFIG.SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(function (err) { console.warn('Envoi du sondage : ', err); });
   }
 
   setTimeout(function () {

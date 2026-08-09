@@ -49,12 +49,6 @@
     mask-image:linear-gradient(to bottom, black, transparent 85%);
   }
 
-
-
-
-
-
- 
   header{
     padding:22px 0 0;
   }
@@ -118,11 +112,6 @@
     0%,100%{opacity:1;}
     50%{opacity:.35;}
   }
-
-
-
-
-
 
   .hero{
     padding:76px 0 48px;
@@ -205,7 +194,6 @@
     letter-spacing:.12em;
   }
 
-  
   .ticket-section{
     padding:36px 0 90px;
   }
@@ -270,7 +258,6 @@
     color:var(--paper);
   }
 
-  
   .perf{
     position:relative;
     border-left:2px dashed rgba(255,255,255,.22);
@@ -320,7 +307,7 @@
     color:#a8a6a0;
     margin-bottom:6px;
   }
-  .field input{
+  .field input,.field select{
     width:100%;
     background:transparent;
     border:none;
@@ -332,10 +319,23 @@
     outline:none;
     transition:border-color .2s ease;
   }
+  .field select{
+    appearance:none;
+    -webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a6a0' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right center;
+    background-size:14px;
+    padding-right:22px;
+  }
+  .field select option{
+    background:var(--ink);
+    color:var(--paper);
+  }
   .field input::placeholder{
     color:#6f6d67;
   }
-  .field input:focus{
+  .field input:focus,.field select:focus{
     border-color:var(--crimson);
   }
   .field.invalid input{
@@ -394,7 +394,6 @@
     letter-spacing:.02em;
   }
 
-  
   .confirm{
     display:none;
     text-align:center;
@@ -440,10 +439,6 @@
     line-height:1.6;
   }
 
-
-
-
-  
   footer{
     border-top:1px solid var(--line);
     padding:26px 0 40px;
@@ -516,4 +511,86 @@
   .ticket.closed .confirm{
     max-width:380px;
     margin:0 auto;
+  }
+
+  /* ---------- SONDAGE (carte claire, hors ticket) ---------- */
+  .avis-card{
+    max-width:460px;
+    margin:0 auto;
+    padding:48px 40px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.12);
+  }
+  .avis-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--ink);
+    margin:0 0 26px;
+    text-align:center;
+  }
+  .avis-card .field label{
+    color:var(--grey);
+  }
+  .avis-card .field input,
+  .avis-card .field select{
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .avis-card .field input::placeholder{
+    color:#b7b5ae;
+  }
+  .avis-card .field input:focus,
+  .avis-card .field select:focus{
+    border-color:var(--crimson);
+  }
+  .avis-card .field select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6a64' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+  }
+  .avis-card .field select option{
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .avis-card .form-note{
+    color:var(--grey);
+  }
+  .avis-card .confirm{
+    display:none;
+  }
+  .avis-card .confirm.show{
+    display:block;
+  }
+  .avis-card.submitted .field-form{
+    display:none;
+  }
+  .avis-card .confirm h3{
+    color:var(--ink);
+  }
+  .avis-card .confirm p{
+    color:var(--grey);
+  }
+  .avis-card .confirm .check{
+    border:1px solid var(--ink);
+  }
+  .avis-card .confirm .check svg{
+    stroke:var(--ink);
+  }
+
+  /* ---------- Traits rouges secondaires (sous-titres) ---------- */
+  .title-accent-sm{
+    display:block;
+    width:40px;
+    height:3px;
+    background:var(--crimson);
+    margin:10px 0 18px;
+  }
+  #ticketHeading + .title-accent-sm{
+    margin:10px 0 20px;
+  }
+  .confirm .title-accent-sm{
+    margin:8px auto 16px;
+  }
+  .avis-accent{
+    margin:0 auto 26px;
   }

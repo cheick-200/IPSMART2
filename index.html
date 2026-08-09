@@ -30,7 +30,7 @@
 
   <section class="hero" id="heroSection">
     <p class="eyebrow">Registre de présence</p>
-    <h1 id="eventTitle">LES IDAYS</h1>
+    <h1 id="ticketHeading">LES IDAYS</h1>
     <span class="title-accent"></span>
     <p class="lede">
       <span class="editable" id="eventDescription">Chaque présence compte</span>
@@ -45,7 +45,8 @@
     <div class="ticket" id="ticketBlock">
       <div class="ticket-info" id="ticketInfo">
         <p class="tlabel">Détails</p>
-        <h2>Inscrivez votre présence en moins de 30 secondes.</h2>
+        <h2 >Inscrivez votre présence en moins de 30 secondes.</h2>
+        <span class="title-accent-sm"></span>
         <p>Renseignez vos informations ci-contre. Elles sont transmises directement au registre de l'événement</p>
         <div class="ticket-facts">
           <div class="fact"><span>Formulaire</span><span>5 champs</span></div>
@@ -57,7 +58,7 @@
       <div class="perf" id="perfDivider"></div>
 
       <div class="ticket-stub" id="ticketStub">
-        <p class="stub-eyebrow">Votre badge</p>
+        <p class="stub-eyebrow" id="stubEyebrow">Votre badge</p>
 
         <form class="field-form" id="presenceForm" novalidate style="display:none;">
           <div class="field" id="f-nom">
@@ -103,7 +104,8 @@
 
         <div class="confirm" id="confirmBox">
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5L19 7"/></svg></div>
-          <h3>Présence confirmée</h3>
+          <h3 id="confirmTitle">Présence confirmée</h3>
+          <span class="title-accent-sm"></span>
           <p class="num" id="confirmNum">N° 000000</p>
           <p>Merci ! Votre inscription a bien été enregistrée pour cet événement.</p>
         </div>
@@ -111,8 +113,48 @@
         <div class="confirm" id="closedBox">
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
           <h3>Inscriptions fermées</h3>
+          <span class="title-accent-sm"></span>
           <p>Le registre de présence n'accepte plus de nouvelles inscriptions pour le moment.</p>
         </div>
+      </div>
+    </div>
+
+    <div class="avis-card" id="avisCard" style="display:none;">
+      <p class="avis-title" >Votre avis compte</p>
+      <span class="title-accent-sm avis-accent"></span>
+
+      <form class="field-form" id="avisForm" novalidate>
+        <div class="field" id="f-avisNom">
+          <label for="avisNom">Nom (optionnel)</label>
+          <input id="avisNom" name="avisNom" type="text" placeholder="Ex. Aïcha Traoré" autocomplete="name">
+        </div>
+
+        <div class="field" id="f-avisReponse">
+          <label for="avisReponse">Comptez-vous participer ?</label>
+          <select id="avisReponse" name="avisReponse">
+            <option value="Oui, je compte venir">Oui, je compte venir</option>
+            <option value="Peut-être">Peut-être</option>
+            <option value="Non">Non</option>
+          </select>
+        </div>
+
+        <div class="field" id="f-avisCommentaire">
+          <label for="avisCommentaire">Un commentaire ? (optionnel)</label>
+          <input id="avisCommentaire" name="avisCommentaire" type="text" placeholder="Ce que vous en pensez...">
+        </div>
+
+        <button class="submit-btn" type="submit" id="avisSubmitBtn">
+          Envoyer mon avis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <p class="form-note">On vous demande juste votre avis, ce n'est pas encore l'inscription.</p>
+      </form>
+
+      <div class="confirm" id="avisConfirmBox">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5L19 7"/></svg></div>
+        <h3 id="avisConfirmTitle">Merci pour votre avis !</h3>
+        <span class="title-accent-sm"></span>
+        <p>Ça nous aide à préparer au mieux cet événement.</p>
       </div>
     </div>
   </section>
