@@ -41,9 +41,7 @@ function isValidPhone(v) {
   return v.replace(/\D/g, '').length >= 8;
 }
 
-// Un seul de ces 3 états à la fois : sondage, inscription, ou fermé.
-// Le sondage a sa propre carte claire (avisCard) ; le ticket noir (ticketBlock)
-// sert uniquement à l'inscription et au message "fermé".
+
 function renderMode(mode) {
   stub.classList.remove('confirmed');
   checkingBox.classList.remove('show');
