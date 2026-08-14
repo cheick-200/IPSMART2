@@ -30,7 +30,7 @@
 
   <section class="hero" id="heroSection">
     <p class="eyebrow">Registre de présence</p>
-    <h1 id="ticketHeading">LES IDAYS</h1>
+    <h1 id="eventTitle">LES IDAYS</h1>
     <span class="title-accent"></span>
     <p class="lede">
       <span class="editable" id="eventDescription">Chaque présence compte</span>
@@ -45,12 +45,11 @@
     <div class="ticket" id="ticketBlock">
       <div class="ticket-info" id="ticketInfo">
         <p class="tlabel">Détails</p>
-        <h2 >Inscrivez votre présence en moins de 30 secondes.</h2>
+        <h2 id="ticketHeading">Inscrivez votre présence en moins de 30 secondes.</h2>
         <span class="title-accent-sm"></span>
         <p>Renseignez vos informations ci-contre. Elles sont transmises directement au registre de l'événement</p>
         <div class="ticket-facts">
-          <div class="fact"><span>Formulaire</span><span>5 champs</span></div>
-          <div class="fact"><span>Durée</span><span>&lt; 30 s</span></div>
+         
           <div class="fact"><span>Confidentialité</span><span>Protégée</span></div>
         </div>
       </div>
@@ -62,31 +61,31 @@
 
         <form class="field-form" id="presenceForm" novalidate style="display:none;">
           <div class="field" id="f-nom">
-            <label for="nom">Nom complet</label>
+            <label for="nom" style="color: white;">Nom complet</label>
             <input id="nom" name="nom" type="text" placeholder="Ex. Aïcha Traoré" autocomplete="name">
             <p class="err">Merci d'indiquer votre nom complet.</p>
           </div>
 
           <div class="field" id="f-profession">
-            <label for="profession">Profession</label>
+            <label for="profession" style="color: white;">Profession</label>
             <input id="profession" name="profession" type="text" placeholder="Ex. Étudiante, Enseignant..." autocomplete="organization-title">
             <p class="err">Merci d'indiquer votre profession.</p>
           </div>
 
           <div class="field" id="f-residence">
-            <label for="residence">Lieu de Résidence</label>
+            <label for="residence" style="color: white; ">Lieu de Résidence</label>
             <input id="residence" name="residence" type="text" placeholder="Ex. lafiabougou, kalaban..." autocomplete="organization-title">
             <p class="err">Merci d'indiquer votre lieu de résidence.</p>
           </div>
 
           <div class="field" id="f-telephone">
-            <label for="telephone">Num de Téléphone</label>
+            <label for="telephone" style="color: white;">Num de Téléphone</label>
             <input id="telephone" name="telephone" type="tel" placeholder="EX. 91 61 45 13" autocomplete="tel">
             <p class="err">Merci d'indiquer votre numéro de téléphone.</p>
           </div>
 
           <div class="field" id="f-email">
-            <label for="email">E-mail</label>
+            <label for="email" style="color: white;">E-mail</label>
             <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email">
             <p class="err">Merci d'indiquer un e-mail valide.</p>
           </div>
@@ -112,7 +111,7 @@
 
         <div class="confirm" id="closedBox">
           <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-          <h3>Inscriptions fermées</h3>
+          <h3 id="closedTitle">Inscriptions fermées</h3>
           <span class="title-accent-sm"></span>
           <p>Le registre de présence n'accepte plus de nouvelles inscriptions pour le moment.</p>
         </div>
@@ -120,7 +119,7 @@
     </div>
 
     <div class="avis-card" id="avisCard" style="display:none;">
-      <p class="avis-title" >Votre avis compte</p>
+      <p class="avis-title" id="avisTitle">Votre avis compte</p>
       <span class="title-accent-sm avis-accent"></span>
 
       <form class="field-form" id="avisForm" novalidate>

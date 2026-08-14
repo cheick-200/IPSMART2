@@ -499,7 +499,8 @@
       animation:none;
     }
   }
-  /* ---------- ETAT FERME ---------- */
+  
+
   .ticket.closed{
     grid-template-columns:1fr;
   }
@@ -513,7 +514,7 @@
     margin:0 auto;
   }
 
-  /* ---------- SONDAGE (carte claire, hors ticket) ---------- */
+  
   .avis-card{
     max-width:460px;
     margin:0 auto;
@@ -577,7 +578,7 @@
     stroke:var(--ink);
   }
 
-  /* ---------- Traits rouges secondaires (sous-titres) ---------- */
+  
   .title-accent-sm{
     display:block;
     width:40px;
