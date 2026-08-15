@@ -1,6 +1,6 @@
 const CONFIG = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwsNX64hniwgCRTlPDLUkZbNVBHvnGvG5MCLzwRCDVVUxwnFac_C4Mtv_aXHlNYqUfU/exec",
-  RESET_DELAY_MS: 2500,
+  RESET_DELAY_MS: 700,
   CONFIG_POLL_MS: 15000
 };
 
@@ -666,39 +666,32 @@ form.addEventListener(
 
     if (CONFIG.SCRIPT_URL) {
 
-      try {
+      fetch(
+        CONFIG.SCRIPT_URL,
+        {
+          method: 'POST',
 
-        
-        await fetch(
-          CONFIG.SCRIPT_URL,
-          {
-            method: 'POST',
+          mode: 'no-cors',
 
-            mode: 'no-cors',
+          headers: {
+            'Content-Type':
+              'text/plain;charset=utf-8'
+          },
 
-            headers: {
-              'Content-Type':
-                'text/plain;charset=utf-8'
-            },
-
-            body:
-              JSON.stringify(payload)
-          }
-        );
-
-
-        console.log(
-          'Inscription envoyée.'
-        );
-
-
-      } catch (error) {
+          body:
+            JSON.stringify(payload)
+        }
+      ).catch(function (error) {
 
         console.warn(
           'Envoi inscription :',
           error
         );
-      }
+      });
+
+      console.log(
+        'Inscription envoyée (en arrière-plan).'
+      );
     }
 
 
@@ -785,38 +778,32 @@ avisForm.addEventListener(
 
     if (CONFIG.SCRIPT_URL) {
 
-      try {
+      fetch(
+        CONFIG.SCRIPT_URL,
+        {
+          method: 'POST',
 
-        await fetch(
-          CONFIG.SCRIPT_URL,
-          {
-            method: 'POST',
+          mode: 'no-cors',
 
-            mode: 'no-cors',
+          headers: {
+            'Content-Type':
+              'text/plain;charset=utf-8'
+          },
 
-            headers: {
-              'Content-Type':
-                'text/plain;charset=utf-8'
-            },
-
-            body:
-              JSON.stringify(payload)
-          }
-        );
-
-
-        console.log(
-          'Avis envoyé.'
-        );
-
-
-      } catch (error) {
+          body:
+            JSON.stringify(payload)
+        }
+      ).catch(function (error) {
 
         console.warn(
           'Envoi avis :',
           error
         );
-      }
+      });
+
+      console.log(
+        'Avis envoyé (en arrière-plan).'
+      );
     }
 
 
